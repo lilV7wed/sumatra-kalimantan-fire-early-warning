@@ -1,0 +1,7 @@
+# keep the repo to code, small data, results and figures
+documents/
+raw downloads/
+__pycache__/
+*.pyc
+.DS_Store
+results/model_table.csv

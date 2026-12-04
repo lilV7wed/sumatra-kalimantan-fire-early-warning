@@ -1,0 +1,27 @@
+{
+  "fire_rows": 147158,
+  "hotspots": 2290013,
+  "cells_kept": 133,
+  "cells_seen": 160,
+  "panel_rows": 96824,
+  "prevalence_lead1": {
+    "train": 0.3424,
+    "valid": 0.1787,
+    "test": 0.2247
+  },
+  "prevalence_lead3": {
+    "train": 0.3399,
+    "valid": 0.1789,
+    "test": 0.226
+  },
+  "prevalence_lead5": {
+    "train": 0.3375,
+    "valid": 0.1801,
+    "test": 0.2272
+  },
+  "prevalence_lead7": {
+    "train": 0.3354,
+    "valid": 0.1791,
+    "test": 0.2286
+  }
+}
