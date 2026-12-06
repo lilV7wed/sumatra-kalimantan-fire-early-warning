@@ -74,3 +74,37 @@ for i,v in enumerate(I.drop_pr_auc): ax.text(v+.012,i,f"{v:.3f}",va="center",fon
 ax.set_xlabel("Drop in test PR-AUC when the group is shuffled"); ax.set_title("What the model relies on",loc="left"); ax.grid(axis="y",visible=False); ax.set_xlim(0,.33)
 save(fig,"fig5_importance")
 print("ok")
+
+# ---- Fig 6 and 7: hypothesis-test figures (need results/model_table.csv produced by pipeline.py)
+from scipy import stats as st
+A=pd.read_csv(f"{R}/annual_aug_oct_totals.csv")
+fig,(a1,a2)=plt.subplots(1,2,figsize=(7.4,3.4),gridspec_kw=dict(width_ratios=[1,1.35],wspace=.28))
+rng_=np.random.default_rng(1)
+for i,(lab,mask,col) in enumerate([("Other years",~A.el_nino,BL),("El Niño years\n(ASO ONI ≥ 0.5)",A.el_nino,OR)]):
+    v=A.total[mask]/1e3; a1.scatter(i+rng_.uniform(-.12,.12,len(v)),v,s=38,color=col,edgecolor="white",linewidth=1.2,zorder=3)
+    a1.hlines(v.median(),i-.28,i+.28,color=INK,lw=1.6,zorder=4); a1.text(i+.31,v.median(),f"median\n{v.median():.0f}k",va="center",fontsize=7.5,color=SUB)
+a1.set_yscale("log"); a1.set_xlim(-.5,1.75); a1.set_xticks([0,1]); a1.set_xticklabels(["Other years","El Niño years\n(ASO ONI ≥ 0.5)"],fontsize=8); a1.grid(axis="x",visible=False)
+a1.set_ylabel("Aug–Oct hotspots (thousands, log scale)"); a1.set_title("H1: El Niño years vs others",loc="left",fontsize=9)
+a2.scatter(A.oni_aso,A.total/1e3,s=38,color=BL,edgecolor="white",linewidth=1.2,zorder=3); a2.set_yscale("log")
+for _,r in A.iterrows():
+    if r.year in (2015,2019,2023,2018,2022,2012): a2.text(r.oni_aso+.04,r.total/1e3*1.08,str(int(r.year)),fontsize=7.5,color=SUB)
+rho=st.spearmanr(A.oni_aso,A.total)[0]; a2.text(.04,.93,f"Spearman ρ = {rho:.2f}  (n = 14 years)",transform=a2.transAxes,fontsize=8,color=INK)
+a2.set_xlabel("ONI, Aug–Oct season (°C)"); a2.set_title("H5: strength of El Niño vs hotspots",loc="left",fontsize=9)
+save(fig,"fig6_enso_tests")
+
+M_=pd.read_csv(f"{R}/model_table.csv",parse_dates=["week"]); jo=M_[M_.week.dt.month.isin([7,8,9,10])&M_.y1.notna()]
+fig,(b1,b2)=plt.subplots(1,2,figsize=(7.4,3.3),gridspec_kw=dict(wspace=.32))
+dat=[jo[jo.y1==0].rain_anom30.values,jo[jo.y1==1].rain_anom30.values]
+bp=b1.boxplot(dat,widths=.5,showfliers=False,patch_artist=True,medianprops=dict(color=INK,lw=1.6),whiskerprops=dict(color="#888"),capprops=dict(color="#888"))
+for patch,c in zip(bp["boxes"],[BL,OR]): patch.set_facecolor(c); patch.set_alpha(.85); patch.set_edgecolor("white")
+b1.axhline(0,color="#888",lw=.8); b1.set_xticklabels(["No episode\nnext 2 weeks","Episode\nnext 2 weeks"],fontsize=8); b1.grid(axis="x",visible=False)
+b1.set_ylabel("30-day rain anomaly (mm)"); b1.set_title("H2: rain before episode weeks",loc="left",fontsize=9)
+bins=[(0,9,"0–9"),(10,29,"10–29"),(30,59,"30–59"),(60,999,"60+")]; xs=[];ys=[];lo=[];hi=[];ns=[]
+for a,b,l in bins:
+    s=jo[(jo.dry_streak>=a)&(jo.dry_streak<=b)]; k,n=s.y1.sum(),len(s); p=k/n; z=1.96
+    c=(p+z*z/(2*n))/(1+z*z/n); h=z*np.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n); ys.append(p);lo.append(c-h);hi.append(c+h);ns.append(n)
+x=np.arange(4); b2.bar(x,ys,color=[BL,BL,OR,OR],width=.62); b2.errorbar(x,ys,yerr=[np.array(ys)-np.array(lo),np.array(hi)-np.array(ys)],fmt="none",ecolor="#444",capsize=3,lw=1)
+for i,(y,n) in enumerate(zip(ys,ns)): b2.text(i,min(y+.065,1.02),f"{y:.0%}",ha="center",fontsize=8,color=INK); pass
+b2.set_xticks(x); b2.set_xticklabels([f"{l}\n(n={n:,})" for (*_,l),n in zip(bins,ns)],fontsize=8); b2.set_xlabel("Days since last day with ≥5 mm rain"); b2.set_ylabel("Share of cell-weeks followed by an episode"); b2.set_ylim(0,1.1)
+b2.set_title("H3: dry spells and fire episodes",loc="left",fontsize=9); b2.grid(axis="x",visible=False)
+save(fig,"fig7_rain_tests")

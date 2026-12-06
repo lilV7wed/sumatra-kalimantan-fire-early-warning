@@ -1,0 +1,7 @@
+hypothesis,description,test,statistic,p_value,effect,ci95,n,p_holm,reject_H0_at_0.05
+H1,Aug-Oct hotspots higher in El Nino years,Mann-Whitney U (greater),26.0,0.08516483516483517,"P(El Nino year > other year) = 0.79; medians 106,831 vs 34,026",,3 vs 11 years,0.08516483516483517,False
+H2,30-day rain anomaly lower before episode weeks (Jul-Oct),Mann-Whitney U (less),101218151.5,1.835782435893124e-291,P(episode week drier than non-episode week) = 0.617; medians 10 vs 45 mm,"[0.555, 0.661] (year-block bootstrap)","15,183 vs 17,402 cell-weeks",9.17891217946562e-291,True
+H3,Episode more likely after a dry spell of at least 30 days (Jul-Oct),Two-proportion z (greater),21.352040833891802,0.0,episode rate 86.9% vs 45.7%; odds ratio 7.85,"OR [4.85, 13.49] (year-block bootstrap)","685 vs 31,900 cell-weeks",0.0,True
+H4,Sumatra and Kalimantan annual totals differ,Wilcoxon signed-rank (two-sided),0.0,0.0001220703125,"median Sumatra 18,836 vs Kalimantan 36,814; Sumatra higher in 0/14 years",,14 paired years,0.0003662109375,True
+H5,ASO ONI positively related to annual Aug-Oct total,Spearman (greater),0.8417582417582418,7.986887958726448e-05,rho = 0.84; Pearson r on log total = 0.81; leave-one-year-out rho range 0.80..0.88,"[0.52, 0.96] (bootstrap)",14 years,0.0003194755183490579,True
+H6,Aug-Oct DMI positively related to annual Aug-Oct total,Spearman (greater),0.5340659340659341,0.024579958185992536,rho = 0.53; Pearson r on log total = 0.62; leave-one-year-out rho range 0.44..0.65,"[0.05, 0.81] (bootstrap)",14 years,0.04915991637198507,True
