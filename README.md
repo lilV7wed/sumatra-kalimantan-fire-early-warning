@@ -9,9 +9,8 @@ Binus University, Computer Science · Course COMP6784001 Fundamentals of Data Sc
 
 **Answer (test period 2022–2025, never used for any choice).**
 - Predicting a 2-week fire episode (≥10 VIIRS hotspots in a cell) one week ahead: PR-AUC **0.75** vs 0.22 for guessing the base rate and 0.66 for "same as last two weeks" (persistence).
-- Seasonal climatology is the biggest gain over fire history alone, growing with lead time (+0.03 at 1 week, +0.13 at 7 weeks; all CIs exclude 0).
-- Local rainfall adds a small gain at 1 week (+0.012, CI just crosses 0). ENSO+IOD add +0.02 at 3 and 5 weeks (CI excludes 0) but **hurt at 7 weeks (−0.04)**: the long-lead climate signal does not transfer to the test years.
-- For severe episodes (≥50 hotspots, 6% of test cell-weeks) the full model reaches PR-AUC 0.645 vs 0.561 for fire history only and 0.609 with seasonality.
+- Seasonal climatology is the biggest gain over fire history alone, growing with lead time (+0.03 at 1 week, +0.10 to +0.12 at 7 weeks for random forest and gradient boosting; all CIs exclude 0).
+- Local rainfall adds a small gain at 1 week (+0.012 for both models; the CI excludes 0 for random forest, not for gradient boosting) and nothing reliable beyond that. ENSO+IOD depend on the model: for gradient boosting they add +0.02 at 3 and 5 weeks (CI excludes 0) but **lower skill at 7 weeks (−0.04)**; for random forest the change stays within ±0.005 and is not reliable beyond 1 week. Treat the climate-index gain as small and model-dependent.
 - Grouped permutation importance (1-week lead): seasonality 0.269, fire history 0.251, rainfall/weather 0.039, ENSO+IOD 0.013.
 
 ## Data (all free)
